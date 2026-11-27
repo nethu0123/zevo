@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --brand-red: #E02020;
+    --brand-red-hover: #c41818;
+    --brand-black: #171717;
+    --brand-white: #FFFFFF;
+    --brand-gray-light: #F7F7F8;
+    --brand-gray-border: #E5E5E7;
+    --brand-font: 'Poppins', sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: var(--brand-font);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #FFFFFF;
+    color: #171717;
+  }
+
+  body {
+    background-color: #FFFFFF;
+    color: #171717;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Custom Red Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #FAFAFA;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #E02020;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #b51515;
+  }
+
+  /* Tactile Click Effect for all buttons and interactive elements */
+  button, 
+  a[role="button"],
+  .btn-clickable {
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.12s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.12s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s ease;
+  }
+
+  button:active, 
+  a[role="button"]:active,
+  .btn-clickable:active {
+    transform: scale(0.95) translateY(1px) !important;
+  }
+}
+
+/* Floating animation utilities */
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulseGlowRed {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(224, 32, 32, 0.2), 0 0 30px rgba(224, 32, 32, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(224, 32, 32, 0.4), 0 0 50px rgba(224, 32, 32, 0.2);
+  }
+}
+
+@keyframes portalSpin {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.04);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+
+.animate-float {
+  animation: floatGentle 4s ease-in-out infinite;
+}
+
+.animate-glow-red {
+  animation: pulseGlowRed 3s infinite ease-in-out;
+}
+
+.animate-portal {
+  animation: portalSpin 20s linear infinite;
+}
